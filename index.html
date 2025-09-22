@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronograma do Projeto - Automação Delirium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Application Structure Plan: The infographic is structured as a single-page, top-to-bottom vertical timeline. This narrative structure is the most intuitive for a chronological project plan. It begins with a high-level summary and a progress chart, followed by a critical dependency note. The main body is the timeline itself, broken into clear weekly stages, each presented as a distinct card. This design allows the client to easily digest the project flow, understand key milestones, and see the responsibilities for each phase in a linear, compelling format. -->
+    <!-- Visualization & Content Choices: 
+        - Project Timeline: Goal: Organize. Method: A vertical timeline built with structured HTML divs and styled with Tailwind CSS pseudo-elements to create the connecting lines and points. Justification: This is the most effective and universally understood method for displaying chronological data, perfectly suited for a project plan. NO SVG/Mermaid used.
+        - Phase Breakdown: Goal: Inform/Compare. Method: A Donut Chart using Chart.js to show the proportion of time/effort allocated to each project phase. Justification: Provides a quick, high-level visual summary of the project's composition before diving into weekly details.
+        - Deliverables Lists: Goal: Inform. Method: Styled HTML lists using Unicode characters (👤 for Client, ⚙️ for Expert) as icons. Justification: Clearly and visually differentiates responsibilities within each timeline stage without requiring image or SVG assets.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* A lighter shade of BFD7EA */
+        }
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 18px;
+            height: 100%;
+            width: 4px;
+            background: #BFD7EA;
+            z-index: 0;
+        }
+        @media (min-width: 768px) {
+            .timeline-container::before {
+                left: 50%;
+                margin-left: -2px;
+            }
+        }
+        .timeline-item {
+            position: relative;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            left: 8px;
+            top: calc(50% - 12px);
+            background-color: white;
+            border: 4px solid #087E8B;
+            border-radius: 50%;
+            z-index: 1;
+        }
+         @media (min-width: 768px) {
+            .timeline-item::after {
+                left: 50%;
+                margin-left: -12px;
+            }
+        }
+        .timeline-content-right {
+            margin-left: 50px;
+        }
+         .timeline-content-left {
+            margin-left: 50px;
+        }
+        @media (min-width: 768px) {
+            .timeline-content-right {
+                margin-left: 0;
+                padding-left: calc(50% + 40px);
+            }
+            .timeline-content-left {
+                 margin-left: 0;
+                padding-right: calc(50% + 40px);
+            }
+            .timeline-item:nth-child(even) .timeline-content-left {
+                text-align: right;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto px-4 py-12">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#0B3954]">Cronograma de Implementação</h1>
+            <p class="text-xl text-[#087E8B] mt-2">Projeto de Automação da Farmácia Delirium</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 items-center">
+            <div class="md:col-span-2 bg-white p-6 rounded-lg shadow-lg border-l-4 border-[#087E8B]">
+                <h2 class="text-2xl font-bold text-[#0B3954] mb-3">Nota Importante sobre Dependências</h2>
+                <p class="text-slate-700">O sucesso deste cronograma depende da entrega das suas informações nos prazos definidos. Caso haja atraso no fornecimento de credenciais, contatos ou aprovações, as datas de entrega subsequentes serão ajustadas na mesma proporção para garantir a qualidade do projeto.</p>
+            </div>
+             <div class="bg-white p-6 rounded-lg shadow-lg h-full">
+                <h2 class="text-2xl font-bold text-center text-[#0B3954] mb-3">Fases do Projeto</h2>
+                <div class="chart-container w-full max-w-xs mx-auto h-48 md:h-56">
+                    <canvas id="projectPhasesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative timeline-container py-8">
+
+            <!-- Semana 1 -->
+            <div class="timeline-item mb-12">
+                <div class="w-full timeline-content-right">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <span class="text-sm font-semibold text-white bg-[#087E8B] px-3 py-1 rounded-full">Semana 1: 22/09 a 26/09</span>
+                        <h3 class="text-2xl font-bold text-[#0B3954] mt-3 mb-2">Kickoff e Configuração Inicial</h3>
+                        <p class="text-slate-600 mb-4">Marco: Reunião de alinhamento para dar início oficial ao projeto e configurar as bases de trabalho.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-bold mb-2">👤 Entregas do Cliente</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>Acesso ao ChatGuru e PipeDrive</li>
+                                    <li>Contatos da equipe (farma/financeiro)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2">⚙️ Nossas Entregas</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>Estrutura do Funil no PipeDrive</li>
+                                    <li>Rascunho do fluxo da IA</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Semana 2 -->
+            <div class="timeline-item mb-12">
+                <div class="w-full md:text-right timeline-content-left">
+                     <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <span class="text-sm font-semibold text-white bg-[#087E8B] px-3 py-1 rounded-full">Semana 2: 29/09 a 03/10</span>
+                        <h3 class="text-2xl font-bold text-[#0B3954] mt-3 mb-2">Desenvolvimento e Integração</h3>
+                        <p class="text-slate-600 mb-4">Marco: Primeira versão funcional da automação para validação interna e aprovação dos textos.</p>
+                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-bold mb-2">👤 Entregas do Cliente</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>Validar modelos de mensagem da IA</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2">⚙️ Nossas Entregas</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>Automação básica em teste</li>
+                                    <li>Integração ChatGuru ↔ PipeDrive</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Semana 3 -->
+            <div class="timeline-item mb-12">
+                 <div class="w-full timeline-content-right">
+                     <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <span class="text-sm font-semibold text-white bg-[#087E8B] px-3 py-1 rounded-full">Semana 3: 06/10 a 10/10</span>
+                        <h3 class="text-2xl font-bold text-[#0B3954] mt-3 mb-2">Testes e Homologação</h3>
+                        <p class="text-slate-600 mb-4">Marco: Disponibilização do ambiente completo para que sua equipe teste o fluxo de ponta a ponta.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-bold mb-2">👤 Entregas do Cliente</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>Realizar testes e reportar ajustes</li>
+                                    <li>Aprovação final para o Go-live</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2">⚙️ Nossas Entregas</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>Ambiente de teste completo</li>
+                                    <li>Aplicação dos ajustes finos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Semana 4 -->
+            <div class="timeline-item mb-12">
+                <div class="w-full md:text-right timeline-content-left">
+                     <div class="bg-white p-6 rounded-lg shadow-lg border-4 border-[#FF5A5F]">
+                        <span class="text-sm font-semibold text-white bg-[#C81D25] px-3 py-1 rounded-full">Semana 4: 13/10 a 17/10</span>
+                        <h3 class="text-2xl font-bold text-[#0B3954] mt-3 mb-2">Go-Live! 🚀</h3>
+                        <p class="text-slate-600 mb-4">Marco: Lançamento oficial da automação no ambiente de produção para todos os clientes.</p>
+                        <div class="grid grid-cols-1">
+                            <div>
+                                <h4 class="font-bold mb-2">⚙️ Nossas Entregas</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>Ativação do fluxo em produção</li>
+                                    <li>Treinamento rápido com a equipe</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pós Go-Live -->
+            <div class="timeline-item">
+                <div class="w-full timeline-content-right">
+                     <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <span class="text-sm font-semibold text-white bg-green-600 px-3 py-1 rounded-full">Pós Lançamento: 20/10 a 03/11</span>
+                        <h3 class="text-2xl font-bold text-[#0B3954] mt-3 mb-2">Acompanhamento e Suporte</h3>
+                        <p class="text-slate-600 mb-4">Marco: 15 dias de monitoramento intensivo para garantir a estabilidade e realizar otimizações.</p>
+                        <div class="grid grid-cols-1">
+                            <div>
+                                <h4 class="font-bold mb-2">⚙️ Nossas Entregas</h4>
+                                <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                    <li>Acompanhamento diário do fluxo</li>
+                                    <li>Suporte prioritário para a equipe</li>
+                                    <li>Pequenos ajustes de otimização</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('projectPhasesChart').getContext('2d');
+        const projectPhasesChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Configuração', 'Desenvolvimento', 'Testes', 'Lançamento', 'Suporte'],
+                datasets: [{
+                    label: 'Esforço por Fase',
+                    data: [15, 35, 25, 5, 20],
+                    backgroundColor: [
+                        '#BFD7EA',
+                        '#087E8B',
+                        '#0B3954',
+                        '#FF5A5F',
+                        '#86efac' // green-300
+                    ],
+                    borderColor: '#f0f4f8',
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 12,
+                            padding: 15,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+    </script>
+
+</body>
+</html>
